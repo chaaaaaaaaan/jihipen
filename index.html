@@ -10,7 +10,7 @@
 <section id="collection" aria-live="polite"></section><footer>✦　 필기구 컬렉션 / 07<div class="notice">가상 수집 카드의 별 점수이며, 실제 필기구의 성능 시험 결과가 아닙니다.</div></footer></main>
 <script>
 const grades=[['HYPER',39,40,'#98f5d5'],['불멸',37,38,'#ff7894'],['천상',34,36,'#fff19b'],['초월',31,33,'#c9a5ff'],['신화',27,30,'#ff83ba'],['영웅',23,26,'#ffab78'],['전설',19,22,'#ffd581'],['유니크',15,18,'#d9a0fa'],['에픽',10,14,'#b69bff'],['레어',6,9,'#76d9fb'],['커먼',0,5,'#d6cce2']];
-const labels=['필기감','정밀도','무게','휴대성','두께','착용감','내구도','종합 성능'];
+const labels=['때리기','찌르기','무게','사거리','두께','착용감','내구도','종합 성능'];
 // Illustrative collectible scores, not physical tests.
 const pens=[
 ['펜 연필','PENCIL','#d18b94',[5,5,5,5,5,5,3,5],'pencil'],
@@ -33,3 +33,4 @@ function showRanks(scroll=false){section.innerHTML='<h2>등급별 펜</h2><div c
 function showGrade(i){const g=grades[i];const list=pens.map((p,k)=>[p,k]).filter(([p])=>grade(sum(p[3]))===g);section.innerHTML='<h2>'+g[0]+'</h2><button class="back" id="back">이전</button><div class="cards">'+(list.length?list.map(([p,k])=>'<button class="card" aria-expanded="false" aria-label="'+p[0]+' 상세 카드" style="--accent:'+g[3]+'"><div class="front"><span class="file">FILE / '+String(k+1).padStart(2,'0')+'</span><div class="art">'+art(p)+'</div><span class="name">'+p[0]+'</span><span class="english">'+p[1]+'</span></div><div class="rear"><span class="pill">'+g[0]+'</span><span class="name">'+p[0]+'</span>'+labels.map((s,j)=>'<div class="stat"><span>'+s+'</span><span class="stars" aria-label="'+p[3][j]+'점">'+(p[3][j]?'☆'.repeat(p[3][j]):'—')+'</span></div>').join('')+'<span class="total">별 '+sum(p[3])+' / 40</span></div></button>').join(''):'<p>아직 이 등급의 카드가 없어.</p>')+'</div>';el('back').onclick=()=>showRanks(true);section.querySelectorAll('.card').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')));section.scrollIntoView({block:'start'});}
 showRanks();
 </script></body></html>
+<!-- update -->
